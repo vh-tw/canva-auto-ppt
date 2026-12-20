@@ -3,13 +3,13 @@ let runtimePromise;
 const progress = message => self.postMessage({type:'status', message});
 async function runtime() {
   if (!runtimePromise) runtimePromise = (async () => {
-    progress('正在載入瀏覽器 Python 執行環境（首次使用可能需要一分鐘）…');
+    progress('Loading the browser runtime (first use may take a minute)...');
     importScripts(`${RUNTIME}pyodide.js`);
     const py = await loadPyodide({indexURL:RUNTIME});
     await py.loadPackage(['micropip', 'pillow', 'lxml']);
     await py.runPythonAsync("import micropip\nawait micropip.install(['python-pptx==1.0.2', 'openpyxl==3.1.5'])");
     const response = await fetch('make_ppt.py');
-    if (!response.ok) throw new Error('無法載入排版核心');
+    if (!response.ok) throw new Error('Could not load the layout engine');
     py.FS.writeFile('/home/pyodide/make_ppt.py', await response.text());
     await py.runPythonAsync('import make_ppt');
     return py;
@@ -22,7 +22,7 @@ self.onmessage = async ({data}) => {
     const py = await runtime();
     py.FS.writeFile('/tmp/data.xlsx', new Uint8Array(data.bytes));
     if (type === 'inspect') {
-      progress('正在檢查工作表…');
+      progress('Checking worksheets...');
       const summary = py.runPython(`
 from openpyxl import load_workbook
 wb = load_workbook('/tmp/data.xlsx', read_only=True, data_only=True)
@@ -39,14 +39,14 @@ summary
       self.postMessage({id, summary}); return;
     }
     if (type !== 'generate') throw new Error('Unknown operation');
-    progress('正在載入本機圖片與字型…');
+    progress('Loading local images and font...');
     py.runPython("import shutil\nfrom pathlib import Path\nshutil.rmtree('/job', ignore_errors=True)\nPath('/job/images').mkdir(parents=True)\nPath('/job/output').mkdir()");
     py.FS.mount(py.FS.filesystems.WORKERFS, {files:data.images}, '/job/images');
     try {
       py.FS.writeFile('/job/timesbd.ttf', new Uint8Array(await data.font.arrayBuffer()));
       const config = await (await fetch('config.json')).json();
       py.globals.set('browser_args', py.toPy(config.args));
-      progress('正在依照桌面版規則排列文字與圖片…');
+      progress('Arranging text and images with the desktop layout rules...');
       const result = JSON.parse(await py.runPythonAsync(`
 import json
 from PIL import ImageFont

@@ -1,43 +1,40 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Canva Auto PPT</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><span class="brand">Canva Auto PPT</span><span class="badge">瀏覽器版</span></header>
+<header><span class="brand">Canva Auto PPT</span><span class="badge">Browser edition</span></header>
 <main>
-  <h1>製作 PowerPoint</h1>
-  <p class="intro">選取圖片、讀取 Google Sheet，下載完成的簡報。</p>
+  <h1>Create PowerPoint</h1>
   <form id="form">
-    <section>
-      <h2>01 <span>圖片資料夾</span></h2>
-      <label class="file-label" for="images">選擇資料夾</label>
+    <section class="step">
+      <h2>01 <span>Images</span></h2>
+      <div class="controls"><label class="file-label" for="images">Choose folder</label></div>
       <input id="images" type="file" webkitdirectory multiple>
-      <p id="image-status" class="muted">尚未選擇圖片</p>
+      <p id="image-status" class="muted">No images selected</p>
     </section>
-    <section>
+    <section class="step">
       <h2>02 <span>Google Sheet</span></h2>
-      <label for="sheet-url">表格網址</label>
-      <div class="url-row"><input id="sheet-url" type="url" placeholder="https://docs.google.com/spreadsheets/d/..." autocomplete="off" required><button id="read" type="button">讀取表格</button></div>
-      <p id="sheet-status" class="muted">尚未讀取</p>
+      <div class="controls url-row"><input id="sheet-url" type="url" aria-label="Google Sheet URL" placeholder="Paste Google Sheet URL" autocomplete="off" required><button id="read" type="button">Read sheet</button></div>
+      <p id="sheet-status" class="muted">Not loaded</p>
     </section>
-    <section>
-      <h2>03 <span>排版字型</span></h2>
-      <div class="font-row"><button id="local-font" type="button">讀取本機 Times New Roman 粗體</button><label class="file-label secondary" for="font">選擇字型檔</label></div>
+    <section class="step">
+      <h2>03 <span>Font</span></h2>
+      <div class="controls font-row"><button id="local-font" type="button" title="Load Times New Roman Bold from this computer">Use local font</button><label class="file-label secondary" for="font">Choose font file</label></div>
       <input id="font" type="file" accept=".ttf,.otf">
-      <p id="font-status" class="muted">尚未載入。Windows 字型檔：C:\Windows\Fonts\timesbd.ttf</p>
+      <p id="font-status" class="muted" title="Windows: C:\Windows\Fonts\timesbd.ttf">Times New Roman Bold required</p>
     </section>
-    <div class="actions"><button id="generate" type="submit" class="primary" disabled>產生 PPT</button><button id="cancel" type="button" hidden>取消</button></div>
+    <div class="actions"><button id="generate" type="submit" class="primary" disabled>Generate PPT</button><button id="cancel" type="button" hidden>Cancel</button></div>
   </form>
-  <div id="status" role="status" aria-live="polite">準備就緒</div>
-  <progress id="progress" hidden aria-label="處理中"></progress>
+  <div id="status" role="status" aria-live="polite">Ready</div>
+  <progress id="progress" hidden aria-label="Processing"></progress>
   <section id="result" hidden>
-    <h2>簡報已完成</h2><p id="summary"></p>
-    <div class="downloads"><a id="ppt-download" class="file-label" download="generated.pptx">下載 PPT</a><a id="report-download" download="report.txt">下載檢查報告</a></div>
-    <details><summary>檢查報告</summary><pre id="report"></pre></details>
+    <div class="result-row"><h2>Presentation ready</h2><p id="summary"></p><div class="downloads"><a id="ppt-download" class="file-label" download="generated.pptx">Download PPT</a><a id="report-download" download="report.txt">Download report</a></div></div>
+    <details><summary>View report</summary><pre id="report"></pre></details>
   </section>
-  <footer>圖片與字型只在此瀏覽器處理。表格由 Google 直接讀取。首次使用需下載執行環境。</footer>
+  <footer>Images and fonts stay in your browser. Sheets load directly from Google.</footer>
 </main>
 <script type="module" src="app.js"></script>
 </body></html>
