@@ -1,0 +1,22 @@
+{
+  "args": [
+    "--excel",
+    "/tmp/data.xlsx",
+    "--sheet1-name",
+    "Image links",
+    "--sheet2-name",
+    "canva texts",
+    "--images",
+    "/job/images",
+    "--output",
+    "/job/output/generated.pptx",
+    "--report",
+    "/job/output/report.txt",
+    "--separate-species",
+    "--show-title-column",
+    "--keep-title-rows-together",
+    "--pair-single-title-groups",
+    "--raise-following-title-text",
+    "--no-open"
+  ]
+}
